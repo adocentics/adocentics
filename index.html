@@ -3691,7 +3691,9 @@ async function cargarTablaExamenes(){
         <th style="padding:10px 12px;text-align:center;font-size:11px;color:var(--gris);font-weight:600">RESP</th>
         <th style="padding:10px 12px;text-align:left;font-size:11px;color:var(--gris);font-weight:600">ACCIONES</th>
       </tr></thead>
-      <tbody>${data.map((e,i)=>`
+      <tbody>${data.map((e,i)=>{
+        const nombreBase = String(e.titulo||('examen_'+e.id)).replace(/['"<>\\\/|?*:]/g,'').trim();
+        return `
         <tr style="border-top:1px solid var(--gm);background:${i%2===0?'#fff':'var(--gc)'}">
           <td style="padding:10px 12px;font-weight:600;color:var(--azul)">${e.anio||'—'}</td>
           <td style="padding:10px 12px;font-weight:500">${e.titulo}</td>
@@ -3704,10 +3706,12 @@ async function cargarTablaExamenes(){
           <td style="padding:10px 12px">
             <div style="display:flex;gap:6px">
               <button onclick="editarExamen(${e.id})" style="background:#EBF5FF;color:#1A5E8A;border:none;padding:5px 10px;border-radius:5px;font-size:11px;cursor:pointer;font-family:var(--FC)">✏️ Editar</button>
+              ${e.pdf_examen_url?`<button onclick="descargarPDFExamen('${e.pdf_examen_url}','${nombreBase} - Examen.pdf')" style="background:#E8F5E9;color:#1A6A3A;border:none;padding:5px 10px;border-radius:5px;font-size:11px;cursor:pointer;font-family:var(--FC)">⬇ Examen</button>`:''}
+              ${e.pdf_respuestas_url?`<button onclick="descargarPDFExamen('${e.pdf_respuestas_url}','${nombreBase} - Respuestas.pdf')" style="background:#FEF9E7;color:#9A7B0A;border:none;padding:5px 10px;border-radius:5px;font-size:11px;cursor:pointer;font-family:var(--FC)">⬇ Resp</button>`:''}
               <button onclick="eliminarExamen(${e.id})" style="background:#FDEDED;color:#C0392B;border:none;padding:5px 10px;border-radius:5px;font-size:11px;cursor:pointer;font-family:var(--FC)">🗑 Eliminar</button>
             </div>
           </td>
-        </tr>`).join('')}
+        </tr>`;}).join('')}
       </tbody>
     </table>`;
   } catch(e){ if(el) el.innerHTML='Error cargando exámenes.'; }
@@ -3757,6 +3761,29 @@ async function eliminarExamen(id){
   }
   toast('🗑 Examen eliminado','#E67E22');
   await cargarTablaExamenes();
+}
+
+/* ── Descarga de PDF (solo admin, desde el panel) ── */
+async function descargarPDFExamen(url, nombre){
+  const d = getDocenteSesion();
+  if(!d || d.rol !== 'admin'){ toast('⛔ Solo el administrador puede descargar.','#C0392B'); return; }
+  try{
+    toast('⬇ Preparando descarga...','#2980B9');
+    const res = await fetch(url);
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const blob = await res.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = nombre || 'documento.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    toast('✅ Descarga iniciada','#1A7A4A');
+  }catch(err){
+    // Fallback: URLs con CORS bloqueado (ej. Google Drive) → abrir en nueva pestaña
+    window.open(url,'_blank');
+  }
 }
 
 /* ══════════════════════════════════════════════
