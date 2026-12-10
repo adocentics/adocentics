@@ -1055,8 +1055,10 @@ async function sbIniciarSesion(correo, pass){
       headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},
       body:JSON.stringify({correo:correo.trim(), password:pass})
     }).catch(()=>null);
-    if(!m) return {error:'conexion'};
+    if(!m) return {error:'funcion_login'};
+    if(m.status===404) return {error:'funcion_login'};
     const mj = await m.json().catch(()=>({}));
+    if(m.status>=500) return {error:'servidor_login', detalle: mj.detalle||mj.error||m.status};
     if(!(m.ok && mj.ok)) return {error: mj.error || 'credenciales'};
     r = await sbAuthPost('password', {email, password:pass});
     if(!r.ok) return {error:'credenciales'};
@@ -1096,13 +1098,21 @@ async function loginReal() {
         credenciales: '❌ Correo o contraseña incorrectos.',
         demasiados_intentos: '⏳ Demasiados intentos fallidos. Espera 15 minutos e intenta de nuevo.',
         password_corta: '⚠️ Tu contraseña es muy corta. Pide al administrador que te asigne una nueva.',
-        conexion: 'Error de conexión. Intenta de nuevo.'
+        conexion: 'Error de conexión. Intenta de nuevo.',
+        funcion_login: '⚙️ Falta publicar la función "login" en Supabase (Edge Functions).',
+        servidor_login: '⚙️ La función "login" dio un error: ' + (r.detalle||'')
       };
-      toast(msgs[r.error] || 'No se pudo iniciar sesión. Intenta de nuevo.', '#C0392B');
+      toast(msgs[r.error] || ('No se pudo iniciar sesión: ' + r.error), '#C0392B');
       restaurarBtn(); return;
     }
     const res = await fetch(SUPABASE_URL + '/rest/v1/docentes?auth_id=eq.' + r.sesion.user_id + '&select=*');
-    if (!res.ok) throw new Error('Error al conectar');
+    if (!res.ok) {
+      const t = await res.text();
+      sbBorrarSesion();
+      toast(/auth_id/.test(t) ? '⚙️ Falta ejecutar 2_seguridad_supabase.sql (no existe la columna auth_id).' : '⚙️ Error leyendo tu perfil: ' + t.slice(0,140), '#C0392B');
+      console.error('Perfil docente:', res.status, t);
+      restaurarBtn(); return;
+    }
     const data = await res.json();
     if (!data || data.length === 0) {
       sbBorrarSesion();
@@ -1137,7 +1147,7 @@ async function loginReal() {
     else { mostrarPantalla('app'); irA('dashboard'); }
 
   } catch(err) {
-    toast('Error de conexión. Intenta de nuevo.', '#C0392B');
+    toast('Error de conexión: ' + (err && err.message ? err.message : 'revisa tu internet'), '#C0392B');
     console.error(err);
   }
   if (btn) { btn.textContent = textoOriginal; btn.disabled = false; }
@@ -1266,7 +1276,7 @@ function salir(){salirReal();}
 function selLoginTab(el,tipo){document.querySelectorAll('.ltab').forEach(t=>t.classList.remove('sel'));el.classList.add('sel');estado.concurso=tipo;}
 function ingresar(){loginReal();}
 function abrirWsp(msg){window.open('https://wa.me/51932327420?text='+encodeURIComponent(msg),'_blank');}
-function toast(msg,color='#1A4A8A'){const t=document.createElement('div');t.textContent=msg;t.className='toast';Object.assign(t.style,{background:color,color:'#fff'});document.body.appendChild(t);setTimeout(()=>t.remove(),3000);}
+function toast(msg,color='#1A4A8A'){const t=document.createElement('div');t.textContent=msg;t.className='toast';Object.assign(t.style,{background:color,color:'#fff'});document.body.appendChild(t);setTimeout(()=>t.remove(), msg.length>60?7000:3000);}
 
 function irA(sec){
   document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
