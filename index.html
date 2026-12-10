@@ -545,6 +545,57 @@ html, body {
   .login-box{border-radius:12px!important}
   .grid-mod{grid-template-columns:1fr!important}
 }
+
+/* ===== AULA VIRTUAL · TALLERES ===== */
+.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.tl-card{background:var(--blanco);border:1.5px solid var(--gm);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .2s}
+.tl-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(26,74,138,.14);border-color:var(--azul)}
+.tl-card-top{color:#fff;padding:18px 18px 16px;position:relative}
+.tl-card-top .tl-pill{position:absolute;top:12px;right:12px}
+.tl-card-titulo{font-family:var(--FT);font-size:18px;font-weight:700;line-height:1.2;margin:6px 0 4px}
+.tl-chip{background:var(--gc);color:var(--gris);font-size:11px;padding:3px 8px;border-radius:12px;font-weight:500}
+.tl-pill{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;vertical-align:middle}
+.tl-bar{height:7px;background:var(--gc);border-radius:6px;overflow:hidden}
+.tl-bar>div{height:100%;border-radius:6px;transition:width .4s}
+.tl-hero{color:#fff;border-radius:16px;padding:26px 28px}
+.tl-back{background:none;border:none;color:var(--azul);font-family:var(--FC);font-size:13px;font-weight:600;cursor:pointer;padding:0;margin-bottom:12px}
+.tl-rec{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--gm);border-radius:10px;margin-bottom:8px;background:#fff;transition:border-color .2s}
+.tl-rec:hover{border-color:var(--azul)}
+.tl-rec.visto{background:#F6FBF8;border-color:#BFE3CF}
+.tl-rec-ico{font-size:24px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:var(--gc);border-radius:10px;flex-shrink:0}
+.tl-rec-tit{font-size:14px;font-weight:600}
+.tl-rec-desc{font-size:12px;color:var(--gris);margin-top:2px}
+.tl-rec-acc{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.tl-btn{background:var(--gc);color:var(--negro);border:1.5px solid var(--gm);padding:7px 12px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--FC);white-space:nowrap}
+.tl-btn:hover{border-color:var(--azul)}
+.tl-btn-p{background:var(--azul);color:#fff;border-color:var(--azul)}
+.tl-check{background:none;border:1.5px dashed var(--gm);color:var(--gris);padding:7px 10px;border-radius:7px;font-size:11px;cursor:pointer;font-family:var(--FC);white-space:nowrap}
+.tl-check.on{background:var(--vc);border:1.5px solid #9ED3B6;color:var(--verde);font-weight:600}
+.tl-modal{position:fixed;inset:0;background:rgba(6,12,22,.88);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.tl-modal-box{width:min(1100px,100%);max-height:100%;overflow:auto}
+.tl-banner{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#1A4A8A,#2980B9);color:#fff;border-radius:14px;padding:16px 20px;margin-bottom:18px;cursor:pointer;transition:transform .2s}
+.tl-banner:hover{transform:translateY(-2px)}
+.tl-aviso{background:var(--dorado-c);border:1.5px solid #F0D27A;color:#7A5B00;border-radius:12px;padding:16px 18px;font-size:13px;line-height:1.5}
+.tl-abtn{background:var(--azul);color:#fff;border:none;padding:9px 16px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--FC);white-space:nowrap}
+.tl-abtn:disabled{opacity:.6;cursor:wait}
+.tl-sbtn{background:var(--gc);color:var(--negro);border:1.5px solid var(--gm);padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer;font-family:var(--FC);white-space:nowrap}
+.tl-sbtn.tl-del{background:var(--rojo-c);color:var(--rojo);border-color:transparent}
+.tl-arow{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--gm);border-radius:10px;margin-bottom:8px;flex-wrap:wrap}
+.tl-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tl-color{width:28px;height:28px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 0 0 1px var(--gm)}
+.tl-color.sel{border-color:#fff;box-shadow:0 0 0 2px var(--negro)}
+.tl-sug{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border:1.5px solid var(--gm);border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.1);z-index:50;max-height:260px;overflow:auto}
+.tl-sug-item{padding:9px 12px;font-size:13px;cursor:pointer;border-bottom:1px solid var(--gc)}
+.tl-sug-item span{font-size:11px;color:var(--gris)}
+.tl-sug-item:hover{background:var(--celeste-c)}
+.tl-ins-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.tl-ins{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border:1.5px solid var(--gm);border-radius:9px;background:#fff}
+@media(max-width:768px){
+  .tl-form-grid{grid-template-columns:1fr}
+  .tl-rec{flex-wrap:wrap}
+  .tl-rec-acc{width:100%;justify-content:flex-start}
+  .tl-hero{padding:20px}
+}
 </style>
 </head>
 <body>
@@ -798,6 +849,9 @@ html, body {
       <!-- Docente -->
       <div class="sb-sec">INICIO</div>
       <button class="ni on" onclick="irA('dashboard')"><span class="ni-ico">🏠</span> Dashboard</button>
+
+      <div class="sb-sec">AULA VIRTUAL</div>
+      <button class="ni" onclick="irA('talleres')"><span class="ni-ico">🎓</span> Mis talleres</button>
 
       <div class="sb-sec">NOMBRAMIENTO</div>
       <button class="ni" onclick="irA('examen-pdf')"><span class="ni-ico">📋</span> Exámenes reales</button>
@@ -1118,9 +1172,9 @@ function toast(msg,color='#1A4A8A'){const t=document.createElement('div');t.text
 
 function irA(sec){
   document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
-  const titulos={'dashboard':'Dashboard','sel-nom':'Simulacro de Nombramiento','historial':'Mi Historial','progreso':'Mi Progreso','sel-asc':'Simulacro de Ascenso','escalas':'Escalas Magisteriales','materiales':'Materiales MINEDU','alertas':'Alertas y Fechas','ranking':'Ranking','examen-pdf':'Simulacro PDF'};
+  const titulos={'dashboard':'Dashboard','sel-nom':'Simulacro de Nombramiento','historial':'Mi Historial','progreso':'Mi Progreso','sel-asc':'Simulacro de Ascenso','escalas':'Escalas Magisteriales','materiales':'Materiales MINEDU','alertas':'Alertas y Fechas','ranking':'Ranking','examen-pdf':'Simulacro PDF','talleres':'Mis talleres'};
   document.getElementById('top-titulo').textContent=titulos[sec]||sec;
-  const renders={'dashboard':renderDashboard,'admin':renderAdmin,'sel-nom':()=>renderSelector('nom'),'historial':renderHistorial,'progreso':renderProgreso,'sel-asc':()=>renderSelector('asc'),'escalas':renderEscalas,'materiales':renderMateriales,'alertas':renderAlertas,'ranking':renderRanking,'examen-pdf':renderSelectorExamenesPDF};
+  const renders={'dashboard':renderDashboard,'admin':renderAdmin,'sel-nom':()=>renderSelector('nom'),'historial':renderHistorial,'progreso':renderProgreso,'sel-asc':()=>renderSelector('asc'),'escalas':renderEscalas,'materiales':renderMateriales,'alertas':renderAlertas,'ranking':renderRanking,'examen-pdf':renderSelectorExamenesPDF,'talleres':renderMisTalleres};
   if(renders[sec])renders[sec]();
   // Highlight active nav item
   document.querySelectorAll('.ni').forEach(b=>b.classList.remove('on'));
@@ -1243,6 +1297,7 @@ function renderDashboard(){
     <div class="selector-concurso" style="${_esAdmin?'':'grid-template-columns:1fr;max-width:600px;margin:0 auto'}">${_cardsHtml}</div>
     <div id="admin-tab-content" style="display:none"></div>`;
   _cargarStatsDashboard();
+  tlBannerDashboard();
 }
 
 async function _cargarStatsDashboard(){
@@ -1752,6 +1807,7 @@ function renderAdmin(){
       <button onclick="switchAdminTab('docentes')" id="tab-btn-docentes" style="padding:10px 20px;border:none;background:none;font-family:var(--FC);font-size:13px;font-weight:600;cursor:pointer;border-bottom:3px solid var(--azul);color:var(--azul);margin-bottom:-2px">👥 Docentes</button>
       <button onclick="switchAdminTab('contenido')" id="tab-btn-contenido" style="padding:10px 20px;border:none;background:none;font-family:var(--FC);font-size:13px;font-weight:500;cursor:pointer;border-bottom:3px solid transparent;color:var(--gris);margin-bottom:-2px">📂 Contenido</button>
       <button onclick="switchAdminTab('examenes')" id="tab-btn-examenes" style="padding:10px 20px;border:none;background:none;font-family:var(--FC);font-size:13px;font-weight:500;cursor:pointer;border-bottom:3px solid transparent;color:var(--gris);margin-bottom:-2px">📋 Exámenes PDF</button>
+      <button onclick="switchAdminTab('talleres')" id="tab-btn-talleres" style="padding:10px 20px;border:none;background:none;font-family:var(--FC);font-size:13px;font-weight:500;cursor:pointer;border-bottom:3px solid transparent;color:var(--gris);margin-bottom:-2px">🎓 Talleres</button>
     </div>
     <div id="admin-tab-content"></div>`;
   switchAdminTab(window._adminTab||'docentes');
@@ -1997,7 +2053,7 @@ function switchAdminTab(tab){
   window._adminTab = tab;
   const content = document.getElementById('admin-tab-content');
   if(!content) return;
-  ['docentes','contenido','examenes'].forEach(t=>{
+  ['docentes','contenido','examenes','talleres'].forEach(t=>{
     const btn = document.getElementById('tab-btn-'+t);
     if(!btn) return;
     if(t===tab){ btn.style.borderBottomColor='var(--azul)';btn.style.color='var(--azul)';btn.style.fontWeight='600'; }
@@ -2039,6 +2095,7 @@ function switchAdminTab(tab){
   }
   else if(tab==='contenido') renderAdminContenido();
   else if(tab==='examenes') renderAdminExamenes();
+  else if(tab==='talleres') renderAdminTalleres();
 }
 
 
@@ -4252,6 +4309,705 @@ function combinarClavesHGESP(){
 }
 
 console.log('[DocentTics] ✅ Plataforma lista');
+
+/* ══════════════════════════════════════════════════════════════
+   AULA VIRTUAL — TALLERES
+   Tablas Supabase: talleres, taller_recursos, taller_inscritos, taller_progreso
+   Bucket Storage:  talleres (público)
+══════════════════════════════════════════════════════════════ */
+const TL_TIPOS = {
+  video:       {ico:'🎥', label:'Video'},
+  pdf:         {ico:'📄', label:'PDF'},
+  ppt:         {ico:'📊', label:'Presentación'},
+  herramienta: {ico:'🧰', label:'Herramienta'},
+  archivo:     {ico:'📎', label:'Archivo'},
+  link:        {ico:'🔗', label:'Enlace'}
+};
+const TL_COLORES = ['#1A4A8A','#1A7A4A','#8E44AD','#C0392B','#D35400','#16A085','#2C3E50','#B7860B'];
+
+function tlEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function tlHeaders(extra){ return Object.assign({'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}, extra||{}); }
+async function tlApi(path, opts){
+  opts = opts || {};
+  const res = await fetch(SUPABASE_URL+'/rest/v1/'+path, {
+    method: opts.method||'GET',
+    headers: tlHeaders(opts.body ? {'Content-Type':'application/json','Prefer':'return=representation'} : {}),
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  const txt = await res.text();
+  if(!res.ok){ const err = new Error(txt||('HTTP '+res.status)); err.status=res.status; throw err; }
+  return txt ? JSON.parse(txt) : null;
+}
+function tlFecha(f){ if(!f) return ''; const d=new Date(f+'T00:00:00'); return d.toLocaleDateString('es-PE',{day:'2-digit',month:'short',year:'numeric'}); }
+function tlErrorTablas(e){
+  const faltan = e && (e.status===404 || /PGRST20|does not exist|relation/i.test(e.message||''));
+  return faltan
+    ? `<div class="tl-aviso">⚙️ Las tablas de <b>Talleres</b> aún no existen en Supabase. Ejecuta el script <b>talleres_supabase.sql</b> en el SQL Editor de Supabase y vuelve a cargar.</div>`
+    : `<div class="tl-aviso">Error de conexión cargando talleres. Intenta de nuevo.</div>`;
+}
+
+/* ── Interpretar URL: cómo se ve y cómo se descarga ── */
+function tlMedia(url){
+  if(!url) return {kind:'none', embed:null, download:null};
+  let m;
+  if((m=url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/)))
+    return {kind:'youtube', embed:`https://www.youtube.com/embed/${m[1]}?rel=0`, download:null};
+  if((m=url.match(/vimeo\.com\/(?:video\/)?(\d+)/)))
+    return {kind:'vimeo', embed:`https://player.vimeo.com/video/${m[1]}`, download:null};
+  if((m=url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/)))
+    return {kind:'drive', embed:`https://drive.google.com/file/d/${m[1]}/preview`, download:`https://drive.google.com/uc?export=download&id=${m[1]}`};
+  if((m=url.match(/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([\w-]+)/))){
+    const fmt={document:'pdf',presentation:'pptx',spreadsheets:'xlsx'}[m[1]];
+    return {kind:'gdoc', embed:`https://docs.google.com/${m[1]}/d/${m[2]}/preview`, download:`https://docs.google.com/${m[1]}/d/${m[2]}/export?format=${fmt}`};
+  }
+  const ext = (url.split('?')[0].split('#')[0].split('.').pop()||'').toLowerCase();
+  const enStorage = url.indexOf(SUPABASE_URL+'/storage/')===0;
+  if(['mp4','webm','ogg','mov','m4v'].includes(ext)) return {kind:'video', embed:url, download:url, storage:enStorage};
+  if(ext==='pdf') return {kind:'pdf', embed:url, download:url, storage:enStorage};
+  if(['jpg','jpeg','png','gif','webp'].includes(ext)) return {kind:'img', embed:url, download:url, storage:enStorage};
+  if(['doc','docx','ppt','pptx','xls','xlsx'].includes(ext))
+    return {kind:'office', embed:'https://view.officeapps.live.com/op/embed.aspx?src='+encodeURIComponent(url), download:url, storage:enStorage};
+  if(enStorage) return {kind:'file', embed:null, download:url, storage:true};
+  return {kind:'link', embed:null, download:null};
+}
+function tlNombreArchivo(r){
+  const base = (r.url||'').split('?')[0].split('/').pop()||'';
+  const ext = base.includes('.') ? '.'+base.split('.').pop() : '';
+  return (r.titulo||'recurso').replace(/[\\/:*?"<>|]+/g,'').trim() + ext;
+}
+
+/* ══════════════ VISTA DOCENTE ══════════════ */
+window._tl = {talleres:[], recursos:[], vistos:new Set(), actual:null, filtro:'todos'};
+
+async function tlCargarMisTalleres(){
+  const d = getDocenteSesion();
+  if(!d) return [];
+  if(d.rol==='admin') return await tlApi('talleres?order=orden.asc,id.desc');
+  const ins = await tlApi('taller_inscritos?docente_id=eq.'+d.id+'&select=taller_id');
+  const ids = (ins||[]).map(x=>x.taller_id);
+  const filtro = ids.length ? `or=(acceso_abierto.eq.true,id.in.(${ids.join(',')}))` : 'acceso_abierto=eq.true';
+  return await tlApi('talleres?activo=eq.true&'+filtro+'&order=orden.asc,id.desc');
+}
+
+async function renderMisTalleres(){
+  const cont = document.getElementById('contenido');
+  document.getElementById('top-titulo').textContent='Mis talleres';
+  cont.innerHTML = `
+    <div class="sec-tag2">🎓 AULA VIRTUAL</div>
+    <div style="font-family:var(--FT);font-size:24px;font-weight:700;margin-bottom:6px">Mis talleres</div>
+    <div style="font-size:14px;color:var(--gris);font-weight:300;margin-bottom:20px">Grabaciones de las sesiones, PDFs y herramientas para seguir practicando y descargar.</div>
+    <div id="tl-lista" class="tl-grid">Cargando talleres...</div>`;
+  try{
+    const d = getDocenteSesion();
+    const talleres = await tlCargarMisTalleres();
+    window._tl.talleres = talleres||[];
+    if(!talleres || !talleres.length){
+      document.getElementById('tl-lista').outerHTML = `<div class="card" style="text-align:center;padding:40px">
+        <div style="font-size:48px;margin-bottom:10px">🎓</div>
+        <div style="font-family:var(--FT);font-size:18px;font-weight:600;margin-bottom:6px">Aún no estás inscrito en ningún taller</div>
+        <div style="font-size:13px;color:var(--gris);margin-bottom:18px">Cuando te inscribas, aquí verás las grabaciones y materiales.</div>
+        <button onclick="abrirWsp('Hola, quiero información sobre los talleres de DocentTics')" style="background:#25D366;color:#fff;border:none;padding:11px 22px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--FC)">💬 Consultar por WhatsApp</button>
+      </div>`;
+      return;
+    }
+    const ids = talleres.map(t=>t.id).join(',');
+    const [recs, prog] = await Promise.all([
+      tlApi(`taller_recursos?activo=eq.true&taller_id=in.(${ids})&select=id,taller_id,tipo`),
+      d ? tlApi('taller_progreso?docente_id=eq.'+d.id+'&select=recurso_id') : []
+    ]);
+    const vistos = new Set((prog||[]).map(p=>p.recurso_id));
+    document.getElementById('tl-lista').innerHTML = talleres.map(t=>{
+      const rs = (recs||[]).filter(r=>r.taller_id===t.id);
+      const nv = rs.filter(r=>r.tipo==='video').length;
+      const np = rs.filter(r=>r.tipo==='pdf'||r.tipo==='ppt').length;
+      const nh = rs.filter(r=>r.tipo==='herramienta').length;
+      const pct = rs.length ? Math.round(rs.filter(r=>vistos.has(r.id)).length*100/rs.length) : 0;
+      const color = t.color||'#1A4A8A';
+      return `<div class="tl-card" onclick="abrirTaller(${t.id})">
+        <div class="tl-card-top" style="background:${tlEsc(color)}">
+          <div style="font-size:30px">🎓</div>
+          ${!t.activo?'<span class="tl-pill" style="background:#fff;color:var(--rojo)">Oculto</span>':''}
+          <div class="tl-card-titulo">${tlEsc(t.titulo)}</div>
+          ${t.facilitador?`<div style="font-size:12px;opacity:.85">👤 ${tlEsc(t.facilitador)}</div>`:''}
+        </div>
+        <div style="padding:16px">
+          ${(t.fecha_inicio||t.fecha_fin)?`<div style="font-size:12px;color:var(--gris);margin-bottom:10px">📅 ${tlFecha(t.fecha_inicio)}${t.fecha_fin?' — '+tlFecha(t.fecha_fin):''}</div>`:''}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+            <span class="tl-chip">🎥 ${nv} videos</span><span class="tl-chip">📄 ${np} docs</span><span class="tl-chip">🧰 ${nh} herramientas</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gris);margin-bottom:4px"><span>Tu avance</span><b>${pct}%</b></div>
+          <div class="tl-bar"><div style="width:${pct}%;background:${tlEsc(color)}"></div></div>
+        </div>
+      </div>`;
+    }).join('');
+  }catch(e){
+    console.error(e);
+    const l=document.getElementById('tl-lista'); if(l) l.outerHTML = tlErrorTablas(e);
+  }
+}
+
+async function abrirTaller(id){
+  const cont = document.getElementById('contenido');
+  cont.innerHTML = '<div style="padding:40px;color:var(--gris)">Cargando taller...</div>';
+  try{
+    const d = getDocenteSesion();
+    let t = (window._tl.talleres||[]).find(x=>x.id===id);
+    if(!t){ const r = await tlApi('talleres?id=eq.'+id); t = r&&r[0]; }
+    if(!t){ cont.innerHTML='<div class="tl-aviso">Taller no encontrado.</div>'; return; }
+    // Verificar acceso (docentes no admin)
+    if(d && d.rol!=='admin'){
+      const mis = await tlCargarMisTalleres();
+      if(!(mis||[]).some(x=>x.id===id)){ cont.innerHTML='<div class="tl-aviso">⛔ No tienes acceso a este taller.</div>'; return; }
+    }
+    const recs = await tlApi('taller_recursos?taller_id=eq.'+id+(d&&d.rol==='admin'?'':'&activo=eq.true')+'&order=orden.asc,id.asc');
+    const prog = d ? await tlApi('taller_progreso?docente_id=eq.'+d.id+'&select=recurso_id') : [];
+    window._tl.actual = t; window._tl.recursos = recs||[]; window._tl.filtro='todos';
+    window._tl.vistos = new Set((prog||[]).map(p=>p.recurso_id));
+    document.getElementById('top-titulo').textContent = t.titulo;
+    const color = t.color||'#1A4A8A';
+    cont.innerHTML = `
+      <button onclick="irA('talleres')" class="tl-back">← Volver a mis talleres</button>
+      <div class="tl-hero" style="background:${tlEsc(color)}">
+        <div style="font-size:12px;letter-spacing:.5px;opacity:.8;font-weight:600">🎓 TALLER</div>
+        <div style="font-family:var(--FT);font-size:26px;font-weight:700;margin:4px 0 6px">${tlEsc(t.titulo)}</div>
+        ${t.descripcion?`<div style="font-size:14px;opacity:.9;max-width:720px;line-height:1.5">${tlEsc(t.descripcion)}</div>`:''}
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;opacity:.9">
+          ${t.facilitador?`<span>👤 ${tlEsc(t.facilitador)}</span>`:''}
+          ${(t.fecha_inicio||t.fecha_fin)?`<span>📅 ${tlFecha(t.fecha_inicio)}${t.fecha_fin?' — '+tlFecha(t.fecha_fin):''}</span>`:''}
+        </div>
+        <div style="margin-top:14px;max-width:360px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span>Tu avance</span><b id="tl-pct">0%</b></div>
+          <div class="tl-bar" style="background:rgba(255,255,255,.25)"><div id="tl-pct-bar" style="width:0;background:#fff"></div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:18px 0">
+        <button class="gtab sel" onclick="tlFiltrar('todos',this)">Todo</button>
+        <button class="gtab" onclick="tlFiltrar('video',this)">🎥 Videos</button>
+        <button class="gtab" onclick="tlFiltrar('docs',this)">📄 PDFs y PPTs</button>
+        <button class="gtab" onclick="tlFiltrar('herramienta',this)">🧰 Herramientas</button>
+        <button class="gtab" onclick="tlFiltrar('otros',this)">📎 Otros</button>
+      </div>
+      <div id="tl-recursos"></div>`;
+    tlRenderRecursos();
+  }catch(e){ console.error(e); cont.innerHTML = tlErrorTablas(e); }
+}
+
+function tlFiltrar(f, el){
+  window._tl.filtro = f;
+  document.querySelectorAll('.gtab').forEach(b=>b.classList.remove('sel'));
+  if(el) el.classList.add('sel');
+  tlRenderRecursos();
+}
+
+function tlRenderRecursos(){
+  const {recursos, vistos, filtro} = window._tl;
+  const pct = recursos.length ? Math.round(recursos.filter(r=>vistos.has(r.id)).length*100/recursos.length) : 0;
+  const pe=document.getElementById('tl-pct'), pb=document.getElementById('tl-pct-bar');
+  if(pe) pe.textContent=pct+'%'; if(pb) pb.style.width=pct+'%';
+  const match = r => filtro==='todos' || r.tipo===filtro || (filtro==='docs'&&(r.tipo==='pdf'||r.tipo==='ppt')) || (filtro==='otros'&&(r.tipo==='archivo'||r.tipo==='link'));
+  const lista = recursos.filter(match);
+  const box = document.getElementById('tl-recursos');
+  if(!lista.length){ box.innerHTML='<div class="card" style="text-align:center;padding:36px;color:var(--gris)">Todavía no hay recursos en esta sección.</div>'; return; }
+  // Agrupar por sesión manteniendo el orden
+  const grupos = [];
+  lista.forEach(r=>{
+    const s = (r.sesion||'').trim() || 'Recursos generales';
+    let g = grupos.find(x=>x.s===s); if(!g){ g={s,items:[]}; grupos.push(g); }
+    g.items.push(r);
+  });
+  box.innerHTML = grupos.map(g=>`
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-titulo" style="margin-bottom:12px">📌 ${tlEsc(g.s)}</div>
+      ${g.items.map(r=>{
+        const tp = TL_TIPOS[r.tipo]||TL_TIPOS.archivo;
+        const md = tlMedia(r.url);
+        const visto = vistos.has(r.id);
+        const puedeDesc = r.descargable && md.download;
+        const verTxt = md.kind==='link' ? '↗ Abrir' : (r.tipo==='video'?'▶ Ver':'👁 Ver');
+        return `<div class="tl-rec ${visto?'visto':''}">
+          <div class="tl-rec-ico">${tp.ico}</div>
+          <div style="flex:1;min-width:0">
+            <div class="tl-rec-tit">${tlEsc(r.titulo)} ${!r.activo?'<span class="tl-pill" style="background:var(--rojo-c);color:var(--rojo)">Oculto</span>':''}</div>
+            <div class="tl-rec-desc">${tlEsc(r.descripcion||tp.label)}</div>
+          </div>
+          <div class="tl-rec-acc">
+            ${r.url?`<button class="tl-btn tl-btn-p" onclick="tlVer(${r.id})">${verTxt}</button>`:'<span style="font-size:11px;color:var(--gris)">Próximamente</span>'}
+            ${puedeDesc?`<button class="tl-btn" onclick="tlDescargar(${r.id})">⬇ Descargar</button>`:''}
+            <button class="tl-check ${visto?'on':''}" title="${visto?'Marcar como pendiente':'Marcar como visto'}" onclick="tlToggleVisto(${r.id})">${visto?'✓ Visto':'○ Pendiente'}</button>
+          </div>
+        </div>`;}).join('')}
+    </div>`).join('');
+}
+
+async function tlMarcarVisto(id, visto){
+  const d = getDocenteSesion(); if(!d) return;
+  try{
+    if(visto){
+      await fetch(SUPABASE_URL+'/rest/v1/taller_progreso?on_conflict=recurso_id,docente_id',{method:'POST',
+        headers:tlHeaders({'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates'}),
+        body:JSON.stringify({recurso_id:id, docente_id:d.id})});
+      window._tl.vistos.add(id);
+    } else {
+      await fetch(SUPABASE_URL+'/rest/v1/taller_progreso?recurso_id=eq.'+id+'&docente_id=eq.'+d.id,{method:'DELETE',headers:tlHeaders()});
+      window._tl.vistos.delete(id);
+    }
+  }catch(e){ console.warn(e); }
+  tlRenderRecursos();
+}
+function tlToggleVisto(id){ tlMarcarVisto(id, !window._tl.vistos.has(id)); }
+
+function tlVer(id){
+  const r = window._tl.recursos.find(x=>x.id===id); if(!r||!r.url) return;
+  const md = tlMedia(r.url);
+  if(!window._tl.vistos.has(id)) tlMarcarVisto(id, true);
+  if(md.kind==='link' || md.kind==='file'){ window.open(r.url,'_blank'); return; }
+  let cuerpo = '';
+  if(md.kind==='video') cuerpo = `<video src="${tlEsc(md.embed)}" controls autoplay playsinline ${r.descargable?'':'controlsList="nodownload" oncontextmenu="return false"'} style="width:100%;max-height:75vh;background:#000;border-radius:8px"></video>`;
+  else if(md.kind==='img') cuerpo = `<img src="${tlEsc(md.embed)}" style="max-width:100%;max-height:75vh;display:block;margin:auto;border-radius:8px">`;
+  else {
+    const esVideo = md.kind==='youtube'||md.kind==='vimeo'||(md.kind==='drive'&&r.tipo==='video');
+    cuerpo = `<div style="position:relative;width:100%;${esVideo?'aspect-ratio:16/9':'height:75vh'}"><iframe src="${tlEsc(md.embed)}" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px;background:#fff" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+  }
+  const puedeDesc = r.descargable && md.download;
+  const ov = document.createElement('div');
+  ov.className='tl-modal'; ov.id='tl-modal';
+  ov.innerHTML = `<div class="tl-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+        <div style="font-family:var(--FT);font-size:17px;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${(TL_TIPOS[r.tipo]||{}).ico||''} ${tlEsc(r.titulo)}</div>
+        <div style="display:flex;gap:8px;flex-shrink:0">
+          ${puedeDesc?`<button class="tl-btn" onclick="tlDescargar(${r.id})">⬇ Descargar</button>`:''}
+          <button class="tl-btn" onclick="tlAbrirUrl(${r.id})">↗ Nueva pestaña</button>
+          <button class="tl-btn" onclick="tlCerrarModal()">✕</button>
+        </div>
+      </div>
+      ${cuerpo}
+      ${r.descripcion?`<div style="color:#C5D5E8;font-size:13px;margin-top:10px">${tlEsc(r.descripcion)}</div>`:''}
+    </div>`;
+  ov.addEventListener('click', e=>{ if(e.target===ov) tlCerrarModal(); });
+  document.body.appendChild(ov);
+  document.addEventListener('keydown', tlEscKey);
+}
+function tlEscKey(e){ if(e.key==='Escape') tlCerrarModal(); }
+function tlCerrarModal(){ const m=document.getElementById('tl-modal'); if(m) m.remove(); document.removeEventListener('keydown', tlEscKey); }
+
+function tlAbrirUrl(id){
+  const r=(window._tl.recursos||[]).concat(window._tlAdmin?window._tlAdmin.recursos:[]).find(x=>x.id===id);
+  if(r&&r.url) window.open(r.url,'_blank');
+}
+function tlDescargar(id){
+  const r = (window._tl.recursos||[]).concat(window._tlAdmin?window._tlAdmin.recursos:[]).find(x=>x.id===id);
+  if(!r) return;
+  const md = tlMedia(r.url);
+  if(!r.descargable || !md.download){ toast('Este recurso solo está disponible en línea','#E67E22'); return; }
+  let href = md.download;
+  if(md.storage) href += (href.includes('?')?'&':'?') + 'download=' + encodeURIComponent(tlNombreArchivo(r));
+  const a = document.createElement('a');
+  a.href = href; a.target = md.storage ? '_self' : '_blank'; a.rel='noopener';
+  if(md.storage) a.download = tlNombreArchivo(r);
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('⬇ Descargando: '+r.titulo,'#1A7A4A');
+}
+
+/* Banner en el dashboard si el docente tiene talleres */
+async function tlBannerDashboard(){
+  try{
+    const d = getDocenteSesion(); if(!d || d.rol==='admin') return;
+    const ts = await tlCargarMisTalleres();
+    if(!ts || !ts.length) return;
+    const cont = document.getElementById('contenido'); if(!cont) return;
+    if(document.getElementById('tl-banner')) return;
+    const div = document.createElement('div');
+    div.id='tl-banner'; div.className='tl-banner'; div.onclick=()=>irA('talleres');
+    div.innerHTML = `<div style="font-size:30px">🎓</div>
+      <div style="flex:1"><div style="font-weight:700;font-size:15px">Tienes ${ts.length} taller${ts.length>1?'es':''} disponible${ts.length>1?'s':''}</div>
+      <div style="font-size:12px;opacity:.85">${ts.slice(0,3).map(t=>tlEsc(t.titulo)).join(' · ')}</div></div>
+      <div style="font-weight:600;font-size:13px">Entrar al aula →</div>`;
+    cont.prepend(div);
+  }catch(_){ /* tablas aún no creadas: no mostrar nada */ }
+}
+
+/* ══════════════ PANEL ADMIN ══════════════ */
+window._tlAdmin = {talleres:[], actual:null, recursos:[], inscritos:[], docentes:[]};
+const TL_IN = 'width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);outline:none;box-sizing:border-box';
+const TL_LB = 'font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px';
+
+async function renderAdminTalleres(){
+  const content = document.getElementById('admin-tab-content'); if(!content) return;
+  content.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+        <div><div class="card-titulo">🎓 Talleres (Aula Virtual)</div><div class="card-sub" style="margin-bottom:0">Crea talleres, sube grabaciones/PDFs/herramientas e inscribe docentes</div></div>
+        <button onclick="tlFormTaller()" class="tl-abtn">+ Nuevo taller</button>
+      </div>
+      <div id="tl-form-taller" style="display:none"></div>
+      <div id="tl-admin-lista">Cargando...</div>
+    </div>`;
+  await tlCargarTalleresAdmin();
+}
+
+async function tlCargarTalleresAdmin(){
+  const box = document.getElementById('tl-admin-lista'); if(!box) return;
+  try{
+    const [ts, recs, ins] = await Promise.all([
+      tlApi('talleres?order=orden.asc,id.desc'),
+      tlApi('taller_recursos?select=id,taller_id'),
+      tlApi('taller_inscritos?select=id,taller_id')
+    ]);
+    window._tlAdmin.talleres = ts||[];
+    box.innerHTML = !ts||!ts.length
+      ? '<div style="padding:24px;color:var(--gris);text-align:center">No hay talleres. Crea el primero con “+ Nuevo taller”.</div>'
+      : ts.map(t=>{
+        const nr=(recs||[]).filter(r=>r.taller_id===t.id).length, ni=(ins||[]).filter(r=>r.taller_id===t.id).length;
+        return `<div class="tl-arow" style="background:${t.activo?'#fff':'var(--gc)'}">
+          <div style="width:10px;align-self:stretch;border-radius:4px;background:${tlEsc(t.color||'#1A4A8A')}"></div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:14px;font-weight:600">${tlEsc(t.titulo)} ${!t.activo?'<span class="tl-pill" style="background:var(--rojo-c);color:var(--rojo)">Oculto</span>':''} ${t.acceso_abierto?'<span class="tl-pill" style="background:var(--vc);color:var(--verde)">Abierto a todos</span>':''}</div>
+            <div style="font-size:11px;color:var(--gris)">${t.facilitador?'👤 '+tlEsc(t.facilitador)+' · ':''}${t.fecha_inicio?'📅 '+tlFecha(t.fecha_inicio)+(t.fecha_fin?' — '+tlFecha(t.fecha_fin):'')+' · ':''}📦 ${nr} recursos · 👥 ${t.acceso_abierto?'todos':ni+' inscritos'}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap">
+            <button class="tl-abtn" onclick="tlGestionarTaller(${t.id})">⚙️ Gestionar</button>
+            <button class="tl-sbtn" onclick="tlToggleTaller(${t.id},${!t.activo})">${t.activo?'Ocultar':'Mostrar'}</button>
+            <button class="tl-sbtn tl-del" onclick="tlEliminarTaller(${t.id})">🗑</button>
+          </div>
+        </div>`;}).join('');
+  }catch(e){ console.error(e); box.innerHTML = tlErrorTablas(e); }
+}
+
+function tlFormTaller(t){
+  const box = document.getElementById('tl-form-taller'); if(!box) return;
+  t = t||{};
+  const color = t.color||TL_COLORES[0];
+  box.style.display='block';
+  box.innerHTML = `<div style="background:var(--gc);border-radius:12px;padding:20px;margin-bottom:20px">
+    <div style="font-family:var(--FT);font-size:15px;font-weight:600;margin-bottom:16px">${t.id?'Editar taller':'Nuevo taller'}</div>
+    <input type="hidden" id="tlf-id" value="${t.id||''}">
+    <div class="tl-form-grid">
+      <div style="grid-column:1/-1"><label style="${TL_LB}">TÍTULO DEL TALLER</label><input id="tlf-titulo" style="${TL_IN}" placeholder="Ej: Taller de Planificación Curricular 2026" value="${tlEsc(t.titulo)}"></div>
+      <div style="grid-column:1/-1"><label style="${TL_LB}">DESCRIPCIÓN</label><textarea id="tlf-desc" rows="3" style="${TL_IN};resize:vertical" placeholder="¿De qué trata el taller? ¿Qué aprenderán?">${tlEsc(t.descripcion)}</textarea></div>
+      <div><label style="${TL_LB}">FACILITADOR / PONENTE</label><input id="tlf-fac" style="${TL_IN}" placeholder="Nombre del ponente" value="${tlEsc(t.facilitador)}"></div>
+      <div><label style="${TL_LB}">ORDEN</label><input id="tlf-orden" type="number" style="${TL_IN}" value="${t.orden||0}"></div>
+      <div><label style="${TL_LB}">FECHA DE INICIO</label><input id="tlf-ini" type="date" style="${TL_IN}" value="${t.fecha_inicio||''}"></div>
+      <div><label style="${TL_LB}">FECHA DE FIN</label><input id="tlf-fin" type="date" style="${TL_IN}" value="${t.fecha_fin||''}"></div>
+      <div><label style="${TL_LB}">COLOR</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap" id="tlf-colores">${TL_COLORES.map(c=>`<button type="button" onclick="tlSelColor('${c}')" data-c="${c}" class="tl-color ${c===color?'sel':''}" style="background:${c}"></button>`).join('')}</div>
+        <input type="hidden" id="tlf-color" value="${tlEsc(color)}"></div>
+      <div><label style="${TL_LB}">ACCESO</label>
+        <select id="tlf-abierto" style="${TL_IN}">
+          <option value="false" ${!t.acceso_abierto?'selected':''}>🔒 Solo docentes inscritos</option>
+          <option value="true" ${t.acceso_abierto?'selected':''}>🌐 Todos los docentes activos</option>
+        </select></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button onclick="tlGuardarTaller()" class="tl-abtn" style="padding:10px 24px">Guardar taller</button>
+      <button onclick="document.getElementById('tl-form-taller').style.display='none'" class="tl-sbtn" style="padding:10px 24px">Cancelar</button>
+    </div></div>`;
+  box.scrollIntoView({behavior:'smooth'});
+}
+function tlSelColor(c){
+  document.getElementById('tlf-color').value=c;
+  document.querySelectorAll('#tlf-colores .tl-color').forEach(b=>b.classList.toggle('sel', b.dataset.c===c));
+}
+
+async function tlGuardarTaller(){
+  const id = document.getElementById('tlf-id').value;
+  const payload = {
+    titulo: document.getElementById('tlf-titulo').value.trim(),
+    descripcion: document.getElementById('tlf-desc').value.trim()||null,
+    facilitador: document.getElementById('tlf-fac').value.trim()||null,
+    orden: parseInt(document.getElementById('tlf-orden').value)||0,
+    fecha_inicio: document.getElementById('tlf-ini').value||null,
+    fecha_fin: document.getElementById('tlf-fin').value||null,
+    color: document.getElementById('tlf-color').value,
+    acceso_abierto: document.getElementById('tlf-abierto').value==='true'
+  };
+  if(!payload.titulo){ toast('Escribe el título del taller','#C0392B'); return; }
+  try{
+    if(id) await tlApi('talleres?id=eq.'+id,{method:'PATCH',body:payload});
+    else { payload.activo=true; await tlApi('talleres',{method:'POST',body:payload}); }
+    toast('✅ Taller guardado','#1A7A4A');
+    if(window._tlAdmin.actual && id && String(window._tlAdmin.actual.id)===String(id)) tlGestionarTaller(parseInt(id));
+    else { document.getElementById('tl-form-taller').style.display='none'; tlCargarTalleresAdmin(); }
+  }catch(e){ console.error(e); toast('Error guardando taller','#C0392B'); }
+}
+async function tlToggleTaller(id, estado){
+  try{ await tlApi('talleres?id=eq.'+id,{method:'PATCH',body:{activo:estado}}); toast(estado?'✅ Taller visible':'Taller oculto',estado?'#1A7A4A':'#E67E22'); tlCargarTalleresAdmin(); }
+  catch(e){ toast('Error','#C0392B'); }
+}
+async function tlEliminarTaller(id){
+  const t = window._tlAdmin.talleres.find(x=>x.id===id);
+  if(!confirm('¿Eliminar el taller "'+(t?t.titulo:'')+'" con todos sus recursos e inscripciones?\n\nLos archivos subidos al Storage no se borran automáticamente.')) return;
+  try{ await tlApi('talleres?id=eq.'+id,{method:'DELETE'}); toast('🗑 Taller eliminado','#C0392B'); renderAdminTalleres(); }
+  catch(e){ toast('Error eliminando','#C0392B'); }
+}
+
+/* ── Gestionar un taller: recursos + inscritos ── */
+async function tlGestionarTaller(id){
+  const content = document.getElementById('admin-tab-content'); if(!content) return;
+  content.innerHTML = '<div class="card">Cargando taller...</div>';
+  try{
+    const [tr, recs, ins, docs] = await Promise.all([
+      tlApi('talleres?id=eq.'+id),
+      tlApi('taller_recursos?taller_id=eq.'+id+'&order=orden.asc,id.asc'),
+      tlApi('taller_inscritos?taller_id=eq.'+id+'&order=id.desc'),
+      tlApi('docentes?select=id,nombre,correo,activo,rol&order=nombre.asc')
+    ]);
+    const t = tr&&tr[0]; if(!t){ content.innerHTML='<div class="tl-aviso">Taller no encontrado.</div>'; return; }
+    Object.assign(window._tlAdmin,{actual:t, recursos:recs||[], inscritos:ins||[], docentes:(docs||[]).filter(d=>d.rol!=='admin')});
+    content.innerHTML = `
+      <button onclick="renderAdminTalleres()" class="tl-back">← Todos los talleres</button>
+      <div class="card" style="margin-bottom:16px;border-left:6px solid ${tlEsc(t.color||'#1A4A8A')}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+          <div><div class="card-titulo" style="font-size:18px">${tlEsc(t.titulo)}</div>
+            <div class="card-sub" style="margin-bottom:0">${t.facilitador?'👤 '+tlEsc(t.facilitador)+' · ':''}${t.fecha_inicio?'📅 '+tlFecha(t.fecha_inicio)+(t.fecha_fin?' — '+tlFecha(t.fecha_fin):''):''} ${t.acceso_abierto?' · 🌐 Abierto a todos':' · 🔒 Solo inscritos'}</div></div>
+          <div style="display:flex;gap:6px">
+            <button class="tl-sbtn" onclick="tlEditarActual()">✏️ Editar datos</button>
+            <button class="tl-sbtn" onclick="window._tl.talleres=[window._tlAdmin.actual];abrirTaller(${t.id})">👁 Vista docente</button>
+          </div>
+        </div>
+        <div id="tl-form-taller" style="display:none;margin-top:14px"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+          <div><div class="card-titulo">📦 Recursos del taller</div><div class="card-sub" style="margin-bottom:0">Grabaciones, PDFs, presentaciones y herramientas, agrupados por sesión</div></div>
+          <button class="tl-abtn" onclick="tlFormRecurso()">+ Agregar recurso</button>
+        </div>
+        <div id="tl-form-rec" style="display:none"></div>
+        <div id="tl-lista-rec"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+          <div><div class="card-titulo">👥 Docentes inscritos <span id="tl-n-ins" style="color:var(--gris);font-weight:400"></span></div>
+            <div class="card-sub" style="margin-bottom:0">${t.acceso_abierto?'⚠️ Este taller está abierto a todos; la lista solo aplica si lo cambias a “Solo inscritos”.':'Solo estos docentes verán el taller en su aula virtual'}</div></div>
+        </div>
+        <div class="tl-form-grid" style="margin-bottom:14px">
+          <div style="position:relative"><label style="${TL_LB}">BUSCAR E INSCRIBIR DOCENTE</label>
+            <input id="tl-buscar-doc" style="${TL_IN}" placeholder="🔍 Nombre o correo..." oninput="tlBuscarDocente()" autocomplete="off">
+            <div id="tl-sugerencias" class="tl-sug"></div></div>
+          <div><label style="${TL_LB}">INSCRIPCIÓN MASIVA (pega correos)</label>
+            <div style="display:flex;gap:6px"><textarea id="tl-masivo" rows="1" style="${TL_IN};resize:vertical" placeholder="correo1@..., correo2@... (uno por línea o separados por coma)"></textarea>
+            <button class="tl-abtn" onclick="tlInscribirMasivo()">Inscribir</button></div></div>
+        </div>
+        <div id="tl-lista-ins"></div>
+      </div>`;
+    tlRenderRecAdmin(); tlRenderInsAdmin();
+  }catch(e){ console.error(e); content.innerHTML = tlErrorTablas(e); }
+}
+function tlEditarActual(){ tlFormTaller(window._tlAdmin.actual); }
+
+function tlRenderRecAdmin(){
+  const box = document.getElementById('tl-lista-rec'); if(!box) return;
+  const recs = window._tlAdmin.recursos;
+  if(!recs.length){ box.innerHTML='<div style="padding:20px;color:var(--gris);text-align:center">Sin recursos aún. Agrega la primera grabación o PDF.</div>'; return; }
+  let ultima = null;
+  box.innerHTML = recs.map(r=>{
+    const s = (r.sesion||'').trim()||'Recursos generales';
+    const head = s!==ultima ? `<div style="font-size:12px;font-weight:700;color:var(--azul);margin:12px 0 6px">📌 ${tlEsc(s)}</div>` : '';
+    ultima = s;
+    const tp = TL_TIPOS[r.tipo]||TL_TIPOS.archivo;
+    const md = tlMedia(r.url);
+    return head + `<div class="tl-arow" style="background:${r.activo?'#fff':'var(--gc)'}">
+      <span style="font-size:20px">${tp.ico}</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:500">${tlEsc(r.titulo)} ${!r.activo?'<span class="tl-pill" style="background:var(--rojo-c);color:var(--rojo)">Oculto</span>':''}</div>
+        <div style="font-size:11px;color:var(--gris)">${tp.label} · ${md.kind==='youtube'?'YouTube':md.kind==='vimeo'?'Vimeo':md.kind==='drive'||md.kind==='gdoc'?'Google Drive':md.storage?'Archivo subido':md.kind==='link'?'Enlace externo':'—'} · ${r.descargable&&md.download?'⬇ Descargable':'Solo en línea'} · orden ${r.orden||0}</div>
+        ${r.url?`<div style="font-size:10px;color:var(--azul);word-break:break-all">${tlEsc(r.url)}</div>`:'<div style="font-size:10px;color:var(--rojo)">Sin URL</div>'}
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        ${r.url?`<button class="tl-sbtn" onclick="tlAbrirUrl(${r.id})">👁</button>`:''}
+        <button class="tl-sbtn" onclick="tlToggleRec(${r.id},${!r.activo})">${r.activo?'Ocultar':'Mostrar'}</button>
+        <button class="tl-sbtn" onclick="tlFormRecurso(${r.id})">✏️</button>
+        <button class="tl-sbtn tl-del" onclick="tlEliminarRec(${r.id})">🗑</button>
+      </div></div>`;
+  }).join('');
+}
+
+function tlFormRecurso(rid){
+  const box = document.getElementById('tl-form-rec'); if(!box) return;
+  const r = rid ? window._tlAdmin.recursos.find(x=>x.id===rid) : {};
+  const sesiones = [...new Set(window._tlAdmin.recursos.map(x=>(x.sesion||'').trim()).filter(Boolean))];
+  const ultimaSesion = sesiones[sesiones.length-1]||'Sesión 1';
+  const sigOrden = window._tlAdmin.recursos.reduce((m,x)=>Math.max(m,x.orden||0),0)+1;
+  box.style.display='block';
+  box.innerHTML = `<div style="background:var(--gc);border-radius:12px;padding:20px;margin-bottom:16px">
+    <div style="font-family:var(--FT);font-size:15px;font-weight:600;margin-bottom:16px">${rid?'Editar recurso':'Agregar recurso'}</div>
+    <input type="hidden" id="tlr-id" value="${rid||''}">
+    <div class="tl-form-grid">
+      <div><label style="${TL_LB}">SESIÓN / MÓDULO</label>
+        <input id="tlr-sesion" list="tlr-sesiones" style="${TL_IN}" placeholder="Ej: Sesión 1 — Introducción" value="${tlEsc(rid?r.sesion:ultimaSesion)}">
+        <datalist id="tlr-sesiones">${sesiones.map(s=>`<option value="${tlEsc(s)}">`).join('')}</datalist></div>
+      <div><label style="${TL_LB}">TIPO</label>
+        <select id="tlr-tipo" style="${TL_IN}">${Object.entries(TL_TIPOS).map(([k,v])=>`<option value="${k}" ${(r.tipo||'video')===k?'selected':''}>${v.ico} ${v.label}</option>`).join('')}</select></div>
+      <div style="grid-column:1/-1"><label style="${TL_LB}">TÍTULO</label><input id="tlr-titulo" style="${TL_IN}" placeholder="Ej: Grabación sesión 1 — Enfoque por competencias" value="${tlEsc(r.titulo)}"></div>
+      <div style="grid-column:1/-1"><label style="${TL_LB}">DESCRIPCIÓN (opcional)</label><input id="tlr-desc" style="${TL_IN}" placeholder="Ej: Duración 1h 20min · Diapositivas incluidas" value="${tlEsc(r.descripcion)}"></div>
+      <div style="grid-column:1/-1">
+        <label style="${TL_LB}">ARCHIVO O ENLACE</label>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <button type="button" class="gtab sel" id="tlr-m-url" onclick="tlModoOrigen('url')">🔗 Pegar enlace</button>
+          <button type="button" class="gtab" id="tlr-m-file" onclick="tlModoOrigen('file')">⬆ Subir archivo</button>
+        </div>
+        <div id="tlr-box-url"><input id="tlr-url" style="${TL_IN}" placeholder="YouTube, Google Drive, Vimeo, Canva, Genially, o cualquier URL" value="${tlEsc(r.url)}">
+          <div style="font-size:11px;color:var(--gris);margin-top:5px">💡 Para videos largos recomendamos YouTube (no listado) o Google Drive (“Cualquier persona con el enlace”). Los archivos de Drive se pueden descargar; los de YouTube solo se ven en línea.</div></div>
+        <div id="tlr-box-file" style="display:none"><input id="tlr-file" type="file" style="${TL_IN};background:#fff" onchange="tlArchivoElegido(this)">
+          <div style="font-size:11px;color:var(--gris);margin-top:5px">Se sube al Storage de Supabase (bucket <b>talleres</b>). Plan gratuito: máximo 50 MB por archivo.</div>
+          <div id="tlr-prog" style="display:none;margin-top:8px"><div class="tl-bar"><div id="tlr-prog-bar" style="width:0;background:var(--azul)"></div></div><div id="tlr-prog-txt" style="font-size:11px;color:var(--gris);margin-top:4px"></div></div></div>
+      </div>
+      <div><label style="${TL_LB}">¿PERMITIR DESCARGA?</label>
+        <select id="tlr-desc-ok" style="${TL_IN}"><option value="true" ${r.descargable!==false?'selected':''}>✅ Sí, se puede descargar</option><option value="false" ${r.descargable===false?'selected':''}>👁 No, solo ver en línea</option></select></div>
+      <div><label style="${TL_LB}">ORDEN</label><input id="tlr-orden" type="number" style="${TL_IN}" value="${rid?(r.orden||0):sigOrden}"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button id="tlr-guardar" onclick="tlGuardarRecurso()" class="tl-abtn" style="padding:10px 24px">Guardar recurso</button>
+      <button onclick="document.getElementById('tl-form-rec').style.display='none'" class="tl-sbtn" style="padding:10px 24px">Cancelar</button>
+    </div></div>`;
+  window._tlModo='url';
+  box.scrollIntoView({behavior:'smooth'});
+}
+function tlModoOrigen(m){
+  window._tlModo=m;
+  document.getElementById('tlr-box-url').style.display = m==='url'?'':'none';
+  document.getElementById('tlr-box-file').style.display = m==='file'?'':'none';
+  document.getElementById('tlr-m-url').classList.toggle('sel', m==='url');
+  document.getElementById('tlr-m-file').classList.toggle('sel', m==='file');
+}
+function tlArchivoElegido(inp){
+  const f = inp.files&&inp.files[0]; if(!f) return;
+  const ext = (f.name.split('.').pop()||'').toLowerCase();
+  const tipo = ['mp4','webm','mov','m4v','ogg'].includes(ext)?'video': ext==='pdf'?'pdf': ['ppt','pptx'].includes(ext)?'ppt': ['xls','xlsx','doc','docx','zip','rar'].includes(ext)?'archivo':null;
+  if(tipo) document.getElementById('tlr-tipo').value = tipo;
+  const tit = document.getElementById('tlr-titulo');
+  if(!tit.value.trim()) tit.value = f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');
+  if(f.size > 50*1024*1024) toast('⚠️ El archivo pesa '+(f.size/1048576).toFixed(0)+' MB. Si falla, súbelo a Drive/YouTube y pega el enlace.','#E67E22');
+}
+function tlSubirArchivo(file, tallerId){
+  return new Promise((resolve, reject)=>{
+    const limpio = file.name.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.-]+/g,'_');
+    const path = `taller-${tallerId}/${Date.now()}-${limpio}`;
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${SUPABASE_URL}/storage/v1/object/talleres/${path}`);
+    xhr.setRequestHeader('apikey', SUPABASE_KEY);
+    xhr.setRequestHeader('Authorization', 'Bearer '+SUPABASE_KEY);
+    xhr.setRequestHeader('Content-Type', file.type||'application/octet-stream');
+    xhr.setRequestHeader('x-upsert','true');
+    const pb=document.getElementById('tlr-prog'), bar=document.getElementById('tlr-prog-bar'), txt=document.getElementById('tlr-prog-txt');
+    if(pb) pb.style.display='block';
+    xhr.upload.onprogress = e=>{ if(e.lengthComputable){ const p=Math.round(e.loaded*100/e.total); if(bar) bar.style.width=p+'%'; if(txt) txt.textContent='Subiendo... '+p+'% ('+(e.loaded/1048576).toFixed(1)+' / '+(e.total/1048576).toFixed(1)+' MB)'; } };
+    xhr.onload = ()=>{ if(xhr.status>=200&&xhr.status<300) resolve(`${SUPABASE_URL}/storage/v1/object/public/talleres/${path}`); else reject(new Error('Error '+xhr.status+': '+xhr.responseText)); };
+    xhr.onerror = ()=>reject(new Error('Error de red subiendo archivo'));
+    xhr.send(file);
+  });
+}
+async function tlGuardarRecurso(){
+  const t = window._tlAdmin.actual; if(!t) return;
+  const id = document.getElementById('tlr-id').value;
+  const payload = {
+    taller_id: t.id,
+    sesion: document.getElementById('tlr-sesion').value.trim()||null,
+    tipo: document.getElementById('tlr-tipo').value,
+    titulo: document.getElementById('tlr-titulo').value.trim(),
+    descripcion: document.getElementById('tlr-desc').value.trim()||null,
+    descargable: document.getElementById('tlr-desc-ok').value==='true',
+    orden: parseInt(document.getElementById('tlr-orden').value)||0
+  };
+  if(!payload.titulo){ toast('Escribe el título del recurso','#C0392B'); return; }
+  const btn = document.getElementById('tlr-guardar');
+  try{
+    if(window._tlModo==='file'){
+      const f = document.getElementById('tlr-file').files[0];
+      if(!f && !id){ toast('Elige un archivo para subir','#C0392B'); return; }
+      if(f){ btn.disabled=true; btn.textContent='Subiendo...'; payload.url = await tlSubirArchivo(f, t.id); }
+    } else {
+      payload.url = document.getElementById('tlr-url').value.trim()||null;
+    }
+    btn.disabled=true; btn.textContent='Guardando...';
+    if(id) await tlApi('taller_recursos?id=eq.'+id,{method:'PATCH',body:payload});
+    else { payload.activo=true; await tlApi('taller_recursos',{method:'POST',body:payload}); }
+    toast('✅ Recurso guardado','#1A7A4A');
+    window._tlAdmin.recursos = await tlApi('taller_recursos?taller_id=eq.'+t.id+'&order=orden.asc,id.asc');
+    document.getElementById('tl-form-rec').style.display='none';
+    tlRenderRecAdmin();
+  }catch(e){
+    console.error(e);
+    toast(/bucket|Bucket not found|row-level/i.test(e.message)?'Error: crea el bucket "talleres" (ver script SQL)':'Error guardando: '+(e.message||'').slice(0,80),'#C0392B');
+    if(btn){ btn.disabled=false; btn.textContent='Guardar recurso'; }
+  }
+}
+async function tlToggleRec(id, estado){
+  try{ await tlApi('taller_recursos?id=eq.'+id,{method:'PATCH',body:{activo:estado}});
+    const r=window._tlAdmin.recursos.find(x=>x.id===id); if(r) r.activo=estado; tlRenderRecAdmin(); }
+  catch(e){ toast('Error','#C0392B'); }
+}
+async function tlEliminarRec(id){
+  const r=window._tlAdmin.recursos.find(x=>x.id===id); if(!r) return;
+  if(!confirm('¿Eliminar "'+r.titulo+'"?')) return;
+  try{
+    await tlApi('taller_recursos?id=eq.'+id,{method:'DELETE'});
+    // Si era un archivo subido al bucket, borrarlo también
+    const pref = SUPABASE_URL+'/storage/v1/object/public/talleres/';
+    if(r.url && r.url.indexOf(pref)===0){
+      fetch(SUPABASE_URL+'/storage/v1/object/talleres/'+r.url.slice(pref.length),{method:'DELETE',headers:tlHeaders()}).catch(()=>{});
+    }
+    window._tlAdmin.recursos = window._tlAdmin.recursos.filter(x=>x.id!==id);
+    toast('🗑 Recurso eliminado','#C0392B'); tlRenderRecAdmin();
+  }catch(e){ toast('Error eliminando','#C0392B'); }
+}
+
+/* ── Inscritos ── */
+function tlRenderInsAdmin(){
+  const box=document.getElementById('tl-lista-ins'); if(!box) return;
+  const {inscritos, docentes} = window._tlAdmin;
+  const n=document.getElementById('tl-n-ins'); if(n) n.textContent='('+inscritos.length+')';
+  if(!inscritos.length){ box.innerHTML='<div style="padding:20px;color:var(--gris);text-align:center">Nadie inscrito todavía.</div>'; return; }
+  box.innerHTML = '<div class="tl-ins-grid">'+inscritos.map(i=>{
+    const d = docentes.find(x=>x.id===i.docente_id)||{nombre:'Docente #'+i.docente_id, correo:''};
+    return `<div class="tl-ins"><div style="min-width:0"><div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${tlEsc(d.nombre)} ${d.activo===false?'<span class="tl-pill" style="background:var(--rojo-c);color:var(--rojo)">inactivo</span>':''}</div>
+      <div style="font-size:11px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${tlEsc(d.correo)}</div></div>
+      <button class="tl-sbtn tl-del" title="Quitar del taller" onclick="tlDesinscribir(${i.id})">✕</button></div>`;
+  }).join('')+'</div>';
+}
+function tlBuscarDocente(){
+  const q = document.getElementById('tl-buscar-doc').value.trim().toLowerCase();
+  const sug = document.getElementById('tl-sugerencias');
+  if(q.length<2){ sug.innerHTML=''; sug.style.display='none'; return; }
+  const ya = new Set(window._tlAdmin.inscritos.map(i=>i.docente_id));
+  const res = window._tlAdmin.docentes.filter(d=>!ya.has(d.id) && ((d.nombre||'').toLowerCase().includes(q)||(d.correo||'').toLowerCase().includes(q))).slice(0,8);
+  sug.style.display='block';
+  sug.innerHTML = res.length ? res.map(d=>`<div class="tl-sug-item" onclick="tlInscribir([${d.id}])"><b>${tlEsc(d.nombre)}</b><br><span>${tlEsc(d.correo)}</span></div>`).join('')
+    : '<div class="tl-sug-item" style="cursor:default;color:var(--gris)">Sin resultados (o ya inscrito)</div>';
+}
+async function tlInscribir(ids){
+  const t=window._tlAdmin.actual; if(!t||!ids.length) return;
+  try{
+    const res = await fetch(SUPABASE_URL+'/rest/v1/taller_inscritos?on_conflict=taller_id,docente_id',{method:'POST',
+      headers:tlHeaders({'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates'}),
+      body:JSON.stringify(ids.map(id=>({taller_id:t.id, docente_id:id})))});
+    if(!res.ok) throw new Error(await res.text());
+    window._tlAdmin.inscritos = await tlApi('taller_inscritos?taller_id=eq.'+t.id+'&order=id.desc');
+    const b=document.getElementById('tl-buscar-doc'); if(b) b.value='';
+    const s=document.getElementById('tl-sugerencias'); if(s){ s.innerHTML=''; s.style.display='none'; }
+    toast('✅ '+ids.length+' docente'+(ids.length>1?'s inscritos':' inscrito'),'#1A7A4A');
+    tlRenderInsAdmin();
+  }catch(e){ console.error(e); toast('Error inscribiendo','#C0392B'); }
+}
+function tlInscribirMasivo(){
+  const txt = document.getElementById('tl-masivo').value.toLowerCase();
+  const correos = [...new Set((txt.match(/[^\s,;<>()]+@[^\s,;<>()]+\.[a-z]{2,}/g)||[]))];
+  if(!correos.length){ toast('Pega al menos un correo','#C0392B'); return; }
+  const docs = window._tlAdmin.docentes;
+  const ids = [], noEncontrados = [];
+  correos.forEach(c=>{ const d=docs.find(x=>(x.correo||'').toLowerCase()===c); if(d) ids.push(d.id); else noEncontrados.push(c); });
+  if(noEncontrados.length) alert('Estos correos no tienen cuenta en la plataforma (créalos primero en la pestaña Docentes):\n\n'+noEncontrados.join('\n'));
+  if(ids.length){ tlInscribir(ids); document.getElementById('tl-masivo').value=''; }
+}
+async function tlDesinscribir(insId){
+  if(!confirm('¿Quitar a este docente del taller?')) return;
+  try{ await tlApi('taller_inscritos?id=eq.'+insId,{method:'DELETE'});
+    window._tlAdmin.inscritos = window._tlAdmin.inscritos.filter(i=>i.id!==insId); tlRenderInsAdmin(); toast('Docente retirado del taller','#E67E22'); }
+  catch(e){ toast('Error','#C0392B'); }
+}
+document.addEventListener('click', e=>{ const s=document.getElementById('tl-sugerencias'); if(s && !e.target.closest('#tl-sugerencias') && e.target.id!=='tl-buscar-doc') s.style.display='none'; });
+
 </script>
 <div class="sb-overlay" id="sb-overlay" onclick="cerrarSidebar()"></div>
 </body>
