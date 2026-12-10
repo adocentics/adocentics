@@ -632,6 +632,13 @@ html, body {
 .login-unico{font-size:12px;color:#6A8BA5;text-align:center;margin:-6px 0 18px;line-height:1.5}
 @media(max-width:900px){ .ui-dash{grid-template-columns:1fr} .ui-cards-2{grid-template-columns:1fr} }
 @media(max-width:480px){ .ui-accs{grid-template-columns:1fr} .ui-h1{font-size:22px} }
+
+/* Menú lateral fijo: solo se desplaza el contenido de la derecha */
+@media(min-width:769px){
+  .pantalla.activa#app{height:100vh;min-height:0;overflow:hidden}
+  #app .sidebar{height:100vh;position:relative;top:auto}
+  #app .main{height:100vh;overflow-y:auto}
+}
 </style>
 </head>
 <body>
@@ -5146,7 +5153,7 @@ function uiMarcarNav(){
 // Recordar la sección actual y marcar el menú correcto
 (function(){
   const orig = window.irA;
-  window.irA = function(sec){ window._uiSec = sec; const r = orig.apply(this, arguments); uiMarcarNav(); return r; };
+  window.irA = function(sec){ window._uiSec = sec; const r = orig.apply(this, arguments); uiMarcarNav(); document.querySelectorAll('#app .main, #app .contenido').forEach(m=>m.scrollTop=0); return r; };
 })();
 function uiAdmin(tab){ window._adminTab = tab; if(window._uiSec==='admin' && document.getElementById('admin-tab-content')) switchAdminTab(tab); else irA('admin'); uiMarcarNav(); }
 
