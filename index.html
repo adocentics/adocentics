@@ -2095,6 +2095,34 @@ async function cambiarVence(id, fecha){
   } catch(e){ toast('Error actualizando fecha','#C0392B'); }
 }
 
+function mostrarBienvenida(nombre, correo, pass, tipo, inicio){
+  const url = window.location.origin + window.location.pathname;
+  let cuando = '';
+  if(inicio && new Date(inicio+'T00:00:00') > new Date()){
+    cuando = '\nTu acceso se habilita el ' + new Date(inicio+'T00:00:00').toLocaleDateString('es-PE',{day:'2-digit',month:'long',year:'numeric'}) + '.';
+  }
+  const lugar = tipo==='taller' ? 'al taller' : 'al aula virtual de DocenTics';
+  const texto = `Hola ${nombre}, bienvenido/a ${lugar}.\n\nIngresa aquí: ${url}\nCorreo: ${correo}\nContraseña: ${pass}${cuando}\n\nTe recomendamos cambiar tu contraseña al ingresar.`;
+  let ov = document.getElementById('bienv-overlay'); if(ov) ov.remove();
+  ov = document.createElement('div'); ov.id = 'bienv-overlay';
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px';
+  ov.innerHTML = `<div style="background:#fff;border-radius:14px;padding:24px;max-width:520px;width:100%">
+    <div style="font-family:var(--FT);font-size:18px;font-weight:700;margin-bottom:6px">Mensaje de bienvenida</div>
+    <div style="font-size:13px;color:var(--gris);margin-bottom:12px">Cópialo y envíaselo al docente por WhatsApp o correo.</div>
+    <textarea id="bienv-texto" rows="9" readonly style="width:100%;border:1.5px solid var(--gm);border-radius:8px;padding:10px;font-size:13px;font-family:var(--FC);box-sizing:border-box">${tlEsc(texto)}</textarea>
+    <div style="display:flex;gap:10px;margin-top:12px;justify-content:flex-end">
+      <button onclick="document.getElementById('bienv-overlay').remove()" class="tl-sbtn" style="padding:9px 18px">Cerrar</button>
+      <button onclick="copiarBienvenida()" class="tl-abtn" style="padding:9px 18px">Copiar</button>
+    </div></div>`;
+  document.body.appendChild(ov);
+}
+function copiarBienvenida(){
+  const t = document.getElementById('bienv-texto');
+  const ok = () => toast('✅ Copiado','#1A7A4A');
+  if(navigator.clipboard){ navigator.clipboard.writeText(t.value).then(ok).catch(()=>{ t.select(); document.execCommand('copy'); ok(); }); }
+  else { t.select(); document.execCommand('copy'); ok(); }
+}
+
 async function crearDocente(){
   const nombre = (document.getElementById('nd-nombre')||document.getElementById('new-nombre'))?.value.trim()||'';
   const correo = (document.getElementById('nd-correo')||document.getElementById('new-correo'))?.value.trim()||'';
@@ -2124,6 +2152,7 @@ async function crearDocente(){
         toast(ri.ok?'✅ Cuenta creada e inscrita en el taller':'✅ Cuenta creada (no se pudo inscribir en el taller; hazlo desde Talleres)', ri.ok?'#1A7A4A':'#E67E22');
       } else toast('✅ Docente creado correctamente','#1A7A4A');
       document.getElementById('form-nuevo-docente').style.display='none'; cargarDocentes();
+      mostrarBienvenida(nombre, correo, pass, _tipoAcc, inicio);
     }
     else toast(r.error==='duplicado'?'⚠️ Ya existe un docente con ese correo. Usa otro correo.':'Error: '+(r.error||'no se pudo crear'),'#C0392B');
   } catch(e){ toast('Error de conexión','#C0392B'); }
@@ -2195,7 +2224,7 @@ function switchAdminTab(tab){
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">CORREO</label><input id="nd-correo" type="email" placeholder="correo@ejemplo.com" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);outline:none;box-sizing:border-box"></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">CONTRASEÑA</label><input id="nd-pass" type="text" placeholder="Contraseña" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);outline:none;box-sizing:border-box"></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">MODALIDAD</label><select id="nd-modalidad" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option>EBR</option><option>EBA</option><option>EBE</option></select></div>
-            <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">ESPECIALIDAD</label><select id="nd-especialidad" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option>Matemática</option><option>Comunicación</option><option>Historia</option><option>Ciencias</option><option>Inglés</option><option>Educación Física</option><option>Arte</option><option>Religión</option><option>CTA</option><option>FCC</option><option>EPT</option><option>Inicial</option><option>Primaria</option><option>Profesor de Innovación Pedagógica (PIP)</option><option>Otro</option></select></div>
+            <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">ESPECIALIDAD</label><select id="nd-especialidad" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option>Matemática</option><option>Comunicación</option><option>Inglés como lengua extranjera</option><option>Arte y Cultura</option><option>Ciencias Sociales</option><option>Desarrollo Personal, Ciudadanía y Cívica</option><option>Educación Física</option><option>Ciencia y Tecnología</option><option>Educación Religiosa</option><option>Educación para el Trabajo</option><option>Inicial</option><option>Primaria</option><option>Profesor de Innovación Pedagógica (PIP)</option><option>Otro</option></select></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">PLAN</label><select id="nd-plan" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option>Basico</option><option>Completo</option><option>Premium</option></select></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">VENCE</label><input id="nd-vence" type="date" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);outline:none;box-sizing:border-box"></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">ACTIVO DESDE</label><input id="nd-inicio" type="date" value="2027-01-01" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);outline:none;box-sizing:border-box"></div>
