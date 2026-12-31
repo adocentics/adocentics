@@ -2101,7 +2101,7 @@ function mostrarBienvenida(nombre, correo, pass, tipo, inicio){
   if(inicio && new Date(inicio+'T00:00:00') > new Date()){
     cuando = '\nTu acceso se habilita el ' + new Date(inicio+'T00:00:00').toLocaleDateString('es-PE',{day:'2-digit',month:'long',year:'numeric'}) + '.';
   }
-  const lugar = tipo==='taller' ? 'al taller' : 'al aula virtual de DocenTics';
+  const lugar = tipo==='taller' ? 'al taller' : (tipo==='ambos' ? 'al taller y al aula virtual de DocenTics' : 'al aula virtual de DocenTics');
   const texto = `Hola ${nombre}, bienvenido/a ${lugar}.\n\nIngresa aquí: ${url}\nCorreo: ${correo}\nContraseña: ${pass}${cuando}\n\nTe recomendamos cambiar tu contraseña al ingresar.`;
   let ov = document.getElementById('bienv-overlay'); if(ov) ov.remove();
   ov = document.createElement('div'); ov.id = 'bienv-overlay';
@@ -2146,13 +2146,13 @@ async function crearDocente(){
       simulacros_disponibles: _tipoAcc==='taller' ? 0 : ({'Basico':4,'Completo':6,'Premium':999}[plan]||4)
     }});
     if(r.ok){
-      const _tid = _tipoAcc==='taller' ? (document.getElementById('nd-taller')||{}).value : '';
+      const _tid = (document.getElementById('nd-taller')||{}).value || '';
       if(_tid && r.docente){
         const ri = await fetch(SUPABASE_URL+'/rest/v1/taller_inscritos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({taller_id:parseInt(_tid),docente_id:r.docente.id})});
         toast(ri.ok?'✅ Cuenta creada e inscrita en el taller':'✅ Cuenta creada (no se pudo inscribir en el taller; hazlo desde Talleres)', ri.ok?'#1A7A4A':'#E67E22');
       } else toast('✅ Docente creado correctamente','#1A7A4A');
       document.getElementById('form-nuevo-docente').style.display='none'; cargarDocentes();
-      mostrarBienvenida(nombre, correo, pass, _tipoAcc, inicio);
+      mostrarBienvenida(nombre, correo, pass, _tipoAcc==='taller' ? 'taller' : (_tid ? 'ambos' : 'aula'), inicio);
     }
     else toast(r.error==='duplicado'?'⚠️ Ya existe un docente con ese correo. Usa otro correo.':'Error: '+(r.error||'no se pudo crear'),'#C0392B');
   } catch(e){ toast('Error de conexión','#C0392B'); }
@@ -2228,8 +2228,8 @@ function switchAdminTab(tab){
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">PLAN</label><select id="nd-plan" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option>Basico</option><option>Completo</option><option>Premium</option></select></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">VENCE</label><input id="nd-vence" type="date" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);outline:none;box-sizing:border-box"></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">ACTIVO DESDE</label><input id="nd-inicio" type="date" value="2027-01-01" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);outline:none;box-sizing:border-box"></div>
-            <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">TIPO DE ACCESO</label><select id="nd-concurso" onchange="uiTipoAccesoForm()" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option value="nombramiento">📝 Nombramiento</option><option value="ascenso">🚀 Ascenso de Escala</option><option value="taller">🎓 Solo taller (aula virtual)</option></select></div>
-            <div id="nd-taller-box" style="display:none;grid-column:1/-1;background:#fff;border:1.5px dashed var(--gm);border-radius:9px;padding:12px"><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">INSCRIBIR EN EL TALLER</label><select id="nd-taller" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option value="">— Ninguno por ahora —</option></select><div style="font-size:11px;color:var(--gris);margin-top:6px">Esta cuenta solo verá el aula virtual: sin simulacros, exámenes ni ranking. La fecha "Vence" es opcional.</div></div>
+            <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">TIPO DE ACCESO</label><select id="nd-concurso" onchange="uiTipoAccesoForm()" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option value="nombramiento">📝 Nombramiento</option><option value="ascenso">🚀 Ascenso de Escala</option><option value="taller">🎓 Sin concurso (solo taller)</option></select></div>
+            <div id="nd-taller-box" style="grid-column:1/-1;background:#fff;border:1.5px dashed var(--gm);border-radius:9px;padding:12px"><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">INSCRIBIR EN UN TALLER (OPCIONAL)</label><select id="nd-taller" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option value="">— Ninguno por ahora —</option></select><div style="font-size:11px;color:var(--gris);margin-top:6px">El docente verá este taller en su aula virtual. Puedes sumarle también nombramiento o ascenso en Concurso.</div></div>
           </div>
           <div style="display:flex;gap:10px">
             <button onclick="crearDocente()" style="background:var(--azul);color:#fff;border:none;padding:10px 24px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--FC)">Crear usuario</button>
@@ -5318,9 +5318,9 @@ const UI_SECCIONES_SIMULACRO = ['examen-pdf','historial','progreso','materiales'
 function uiEsSoloTaller(d){ d = d || getDocenteSesion(); return !!d && d.rol!=='admin' && d.tipo_concurso==='taller'; }
 async function uiTipoAccesoForm(){
   const esT = document.getElementById('nd-concurso').value === 'taller';
-  const box = document.getElementById('nd-taller-box'); if(box) box.style.display = esT ? '' : 'none';
+  const box = document.getElementById('nd-taller-box'); if(box) box.style.display = '';
   const pl = document.getElementById('nd-plan'); if(pl){ pl.disabled = esT; pl.parentElement.style.opacity = esT ? .45 : 1; }
-  if(esT){
+  {
     const sel = document.getElementById('nd-taller');
     if(sel && sel.options.length <= 1){
       try{ const ts = await tlApi('talleres?activo=eq.true&order=orden.asc,id.desc&select=id,titulo');
