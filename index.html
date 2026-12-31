@@ -2195,7 +2195,7 @@ function switchAdminTab(tab){
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">CORREO</label><input id="nd-correo" type="email" placeholder="correo@ejemplo.com" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);outline:none;box-sizing:border-box"></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">CONTRASEÑA</label><input id="nd-pass" type="text" placeholder="Contraseña" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);outline:none;box-sizing:border-box"></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">MODALIDAD</label><select id="nd-modalidad" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option>EBR</option><option>EBA</option><option>EBE</option></select></div>
-            <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">ESPECIALIDAD</label><select id="nd-especialidad" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option>Matemática</option><option>Comunicación</option><option>Historia</option><option>Ciencias</option><option>Inglés</option><option>Educación Física</option><option>Arte</option><option>Religión</option><option>CTA</option><option>FCC</option><option>EPT</option><option>Inicial</option><option>Primaria</option><option>Otro</option></select></div>
+            <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">ESPECIALIDAD</label><select id="nd-especialidad" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option>Matemática</option><option>Comunicación</option><option>Historia</option><option>Ciencias</option><option>Inglés</option><option>Educación Física</option><option>Arte</option><option>Religión</option><option>CTA</option><option>FCC</option><option>EPT</option><option>Inicial</option><option>Primaria</option><option>Profesor de Innovación Pedagógica (PIP)</option><option>Otro</option></select></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">PLAN</label><select id="nd-plan" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option>Basico</option><option>Completo</option><option>Premium</option></select></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">VENCE</label><input id="nd-vence" type="date" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);outline:none;box-sizing:border-box"></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">ACTIVO DESDE</label><input id="nd-inicio" type="date" value="2027-01-01" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);outline:none;box-sizing:border-box"></div>
@@ -4585,6 +4585,7 @@ async function abrirTaller(id){
         <div style="font-size:12px;letter-spacing:.5px;opacity:.8;font-weight:600">🎓 TALLER</div>
         <div style="font-family:var(--FT);font-size:26px;font-weight:700;margin:4px 0 6px">${tlEsc(t.titulo)}</div>
         ${t.descripcion?`<div style="font-size:14px;opacity:.9;max-width:720px;line-height:1.5">${tlEsc(t.descripcion)}</div>`:''}
+        ${t.mensaje_bienvenida?`<div style="margin-top:14px;background:#fff;color:#0B1736;border-radius:12px;padding:14px 18px;font-size:15px;font-weight:600;max-width:720px;line-height:1.45">👋 ${tlEsc(t.mensaje_bienvenida)}</div>`:''}
         <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;opacity:.9">
           ${t.facilitador?`<span>👤 ${tlEsc(t.facilitador)}</span>`:''}
           ${(t.fecha_inicio||t.fecha_fin)?`<span>📅 ${tlFecha(t.fecha_inicio)}${t.fecha_fin?' — '+tlFecha(t.fecha_fin):''}</span>`:''}
@@ -4798,6 +4799,7 @@ function tlFormTaller(t){
     <div class="tl-form-grid">
       <div style="grid-column:1/-1"><label style="${TL_LB}">TÍTULO DEL TALLER</label><input id="tlf-titulo" style="${TL_IN}" placeholder="Ej: Taller de Planificación Curricular 2026" value="${tlEsc(t.titulo)}"></div>
       <div style="grid-column:1/-1"><label style="${TL_LB}">DESCRIPCIÓN</label><textarea id="tlf-desc" rows="3" style="${TL_IN};resize:vertical" placeholder="¿De qué trata el taller? ¿Qué aprenderán?">${tlEsc(t.descripcion)}</textarea></div>
+      <div style="grid-column:1/-1"><label style="${TL_LB}">MENSAJE DE BIENVENIDA (lo ven los docentes inscritos)</label><textarea id="tlf-bienv" rows="2" style="${TL_IN};resize:vertical" placeholder="Ej: Bienvenido al Curso de Innovación Pedagógica. Inicio: 12 de enero, 7:00 p. m.">${tlEsc(t.mensaje_bienvenida)}</textarea></div>
       <div><label style="${TL_LB}">FACILITADOR / PONENTE</label><input id="tlf-fac" style="${TL_IN}" placeholder="Nombre del ponente" value="${tlEsc(t.facilitador)}"></div>
       <div><label style="${TL_LB}">ORDEN</label><input id="tlf-orden" type="number" style="${TL_IN}" value="${t.orden||0}"></div>
       <div><label style="${TL_LB}">FECHA DE INICIO</label><input id="tlf-ini" type="date" style="${TL_IN}" value="${t.fecha_inicio||''}"></div>
@@ -4827,6 +4829,7 @@ async function tlGuardarTaller(){
   const payload = {
     titulo: document.getElementById('tlf-titulo').value.trim(),
     descripcion: document.getElementById('tlf-desc').value.trim()||null,
+    mensaje_bienvenida: document.getElementById('tlf-bienv').value.trim()||null,
     facilitador: document.getElementById('tlf-fac').value.trim()||null,
     orden: parseInt(document.getElementById('tlf-orden').value)||0,
     fecha_inicio: document.getElementById('tlf-ini').value||null,
