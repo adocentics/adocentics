@@ -1134,6 +1134,15 @@ async function loginReal() {
       toast('⚠️ Tu cuenta está desactivada. Contáctanos por WhatsApp.', '#E67E22');
       restaurarBtn(); return;
     }
+    if (docente.rol !== 'admin' && docente.fecha_inicio) {
+      const hoyI = new Date(); hoyI.setHours(0,0,0,0);
+      if (hoyI < new Date(docente.fecha_inicio+'T00:00:00')) {
+        sbBorrarSesion();
+        const fIni = new Date(docente.fecha_inicio+'T00:00:00').toLocaleDateString('es-PE',{day:'2-digit',month:'long',year:'numeric'});
+        toast('⏳ Tu acceso se habilita el '+fIni, '#E67E22');
+        restaurarBtn(); return;
+      }
+    }
     if (docente.rol !== 'admin' && docente.fecha_vence) {
       const hoy = new Date(); hoy.setHours(0,0,0,0);
       const vence = new Date(docente.fecha_vence);
@@ -1367,6 +1376,7 @@ function getTipoConcurso() { return getDocenteSesion()?.tipo_concurso || 'nombra
 document.addEventListener('DOMContentLoaded', () => {
   let d = null; try { d = JSON.parse(sessionStorage.getItem('docente')||'null'); } catch(_){}
   if (d && !sbSesion()) { sessionStorage.removeItem('docente'); d = null; }
+  if (d && d.rol !== 'admin' && d.fecha_inicio && new Date() < new Date(d.fecha_inicio+'T00:00:00')) { sessionStorage.removeItem('docente'); d = null; }
   if (d) {
     if (d.rol !== 'admin' && d.fecha_vence) {
       const hoy = new Date(); hoy.setHours(0,0,0,0);
@@ -1980,7 +1990,8 @@ function renderTablaAdmin(){
 
   pagina.forEach(d=>{
     const vencido = d.fecha_vence && new Date(d.fecha_vence) < hoy;
-    const estadoBadge = !d.activo ? `<span style="background:var(--rojo-c);color:var(--rojo);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600">Inactivo</span>` : vencido ? `<span style="background:#FEF3CD;color:var(--dorado);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600">Vencido</span>` : `<span style="background:var(--vc);color:var(--verde);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600">Activo</span>`;
+    const porIniciar = d.fecha_inicio && new Date(d.fecha_inicio+'T00:00:00') > hoy;
+    const estadoBadge = !d.activo ? `<span style="background:var(--rojo-c);color:var(--rojo);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600">Inactivo</span>` : porIniciar ? `<span style="background:var(--celeste-c);color:var(--celeste);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600">Programado</span>` : vencido ? `<span style="background:#FEF3CD;color:var(--dorado);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600">Vencido</span>` : `<span style="background:var(--vc);color:var(--verde);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600">Activo</span>`;
     const planBadge = d.plan==='Premium' ? `<span style="background:var(--dorado-c);color:var(--dorado);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600">${d.plan}</span>` : d.plan==='Completo' ? `<span style="background:var(--celeste-c);color:var(--celeste);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600">${d.plan}</span>` : `<span style="background:var(--gc);color:var(--gris);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600">${d.plan||'Basico'}</span>`;
     const simRest = Math.max(0,(d.simulacros_disponibles??2)-(d.simulacros_usados??0));
     html += `<tr style="border-bottom:1px solid var(--gc)">
@@ -1991,7 +2002,7 @@ function renderTablaAdmin(){
           ${['Basico','Completo','Premium'].map(p=>`<option value="${p}" ${d.plan===p?'selected':''}>${p}</option>`).join('')}
         </select>`}
       </td>
-      <td style="padding:12px 14px"><input type="date" value="${d.fecha_vence||''}" onchange="cambiarVence(${d.id},this.value)" style="border:1.5px solid var(--gm);border-radius:6px;padding:4px 8px;font-size:12px;font-family:var(--FC)"></td>
+      <td style="padding:12px 14px"><div style="font-size:10px;color:var(--gris);margin-bottom:3px">Desde</div><input type="date" value="${d.fecha_inicio||''}" onchange="cambiarInicio(${d.id},this.value)" style="border:1.5px solid var(--gm);border-radius:6px;padding:4px 8px;font-size:12px;font-family:var(--FC);margin-bottom:8px"><div style="font-size:10px;color:var(--gris);margin-bottom:3px">Vence</div><input type="date" value="${d.fecha_vence||''}" onchange="cambiarVence(${d.id},this.value)" style="border:1.5px solid var(--gm);border-radius:6px;padding:4px 8px;font-size:12px;font-family:var(--FC)"></td>
       <td style="padding:12px 14px;font-size:12px;text-align:center"><span title="Restantes este mes" style="font-weight:600;color:${simRest>0?'var(--verde)':'var(--rojo)'}">${simRest}</span><div style="font-size:10px;color:var(--gris)">${d.simulacros_usados??0}/${d.simulacros_disponibles??2}</div></td>
       <td style="padding:12px 14px">${estadoBadge}</td>
       <td style="padding:12px 14px">
@@ -2056,6 +2067,20 @@ async function cambiarConcurso(id, tipo_concurso){
   } catch(e){ toast('Error actualizando concurso','#C0392B'); }
 }
 
+async function cambiarInicio(id, fecha){
+  try {
+    await fetch(SUPABASE_URL + '/rest/v1/docentes?id=eq.'+id, {
+      method:'PATCH',
+      headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},
+      body: JSON.stringify({fecha_inicio: fecha||null})
+    });
+    const d = (window._adminDocentes||[]).find(x=>x.id===id);
+    if(d) d.fecha_inicio = fecha||null;
+    toast('✅ Fecha de inicio actualizada','#1A7A4A');
+    renderTablaAdmin();
+  } catch(e){ toast('Error actualizando fecha de inicio','#C0392B'); }
+}
+
 async function cambiarVence(id, fecha){
   try {
     await fetch(SUPABASE_URL + '/rest/v1/docentes?id=eq.'+id, {
@@ -2078,6 +2103,7 @@ async function crearDocente(){
   const especialidad = (document.getElementById('nd-especialidad')||document.getElementById('new-esp'))?.value||'';
   const plan  = (document.getElementById('nd-plan')||document.getElementById('new-plan'))?.value||'Basico';
   const vence = (document.getElementById('nd-vence')||document.getElementById('new-vence'))?.value||'';
+  const inicio = (document.getElementById('nd-inicio'))?.value||'';
   if(!nombre||!correo||!pass){ toast('Completa todos los campos','#C0392B'); return; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){ toast('El correo no tiene formato válido','#C0392B'); return; }
   if(pass.length < 6){ toast('La contraseña debe tener al menos 6 caracteres','#C0392B'); return; }
@@ -2086,6 +2112,7 @@ async function crearDocente(){
     const r = await sbAdminDocentes('crear', { datos: {
       nombre, correo, password: pass, modalidad, especialidad,
       fecha_vence: vence||null,
+      fecha_inicio: inicio||null,
       tipo_concurso: _tipoAcc,
       plan: _tipoAcc==='taller' ? 'Taller' : plan,
       simulacros_disponibles: _tipoAcc==='taller' ? 0 : ({'Basico':4,'Completo':6,'Premium':999}[plan]||4)
@@ -2171,6 +2198,7 @@ function switchAdminTab(tab){
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">ESPECIALIDAD</label><select id="nd-especialidad" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option>Matemática</option><option>Comunicación</option><option>Historia</option><option>Ciencias</option><option>Inglés</option><option>Educación Física</option><option>Arte</option><option>Religión</option><option>CTA</option><option>FCC</option><option>EPT</option><option>Inicial</option><option>Primaria</option><option>Otro</option></select></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">PLAN</label><select id="nd-plan" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option>Basico</option><option>Completo</option><option>Premium</option></select></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">VENCE</label><input id="nd-vence" type="date" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);outline:none;box-sizing:border-box"></div>
+            <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">ACTIVO DESDE</label><input id="nd-inicio" type="date" value="2027-01-01" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);outline:none;box-sizing:border-box"></div>
             <div><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">TIPO DE ACCESO</label><select id="nd-concurso" onchange="uiTipoAccesoForm()" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option value="nombramiento">📝 Nombramiento</option><option value="ascenso">🚀 Ascenso de Escala</option><option value="taller">🎓 Solo taller (aula virtual)</option></select></div>
             <div id="nd-taller-box" style="display:none;grid-column:1/-1;background:#fff;border:1.5px dashed var(--gm);border-radius:9px;padding:12px"><label style="font-size:11px;color:var(--gris);font-weight:600;letter-spacing:.4px;display:block;margin-bottom:5px">INSCRIBIR EN EL TALLER</label><select id="nd-taller" style="width:100%;border:1.5px solid var(--gm);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--FC);box-sizing:border-box"><option value="">— Ninguno por ahora —</option></select><div style="font-size:11px;color:var(--gris);margin-top:6px">Esta cuenta solo verá el aula virtual: sin simulacros, exámenes ni ranking. La fecha "Vence" es opcional.</div></div>
           </div>
